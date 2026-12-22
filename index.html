@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modern demo · interactive page</title>
+  <!-- Poppins & Inter for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9faff 0%, #edf2fc 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* smooth container */
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      width: 100%;
+    }
+
+    /* ----- navigation ----- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.9rem 2rem;
+      border-radius: 80px;
+      box-shadow: 0 12px 30px -10px rgba(0, 20, 50, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo i {
+      background: linear-gradient(130deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 1rem;
+      transition: 0.2s;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+    }
+
+    .nav-cta {
+      background: #1e293b;
+      color: white !important;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: #2563eb;
+      transform: scale(1.02);
+      box-shadow: 0 12px 22px -8px #2563eb70;
+    }
+
+    /* ----- hero ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      margin-bottom: 5rem;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #bfdbfe;
+    }
+
+    .hero-content h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      color: #0f172a;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #2563eb20, #7c3aed20);
+      padding: 0 0.2rem;
+      border-radius: 12px;
+      color: #1e3a8a;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 16px 30px -10px #1e293b50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary i {
+      font-size: 1.1rem;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+      box-shadow: 0 22px 35px -12px #2563eb;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-outline i {
+      color: #2563eb;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      border-color: #2563eb;
+      box-shadow: 0 8px 18px -6px #2563eb30;
+    }
+
+    .hero-visual {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-graphic {
+      background: white;
+      border-radius: 42px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 40px 50px -18px rgba(37, 99, 235, 0.25);
+      border: 1px solid #ffffff90;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      transform: rotate(1deg);
+      transition: 0.3s;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .hero-graphic:hover {
+      transform: rotate(0deg) scale(1.01);
+      box-shadow: 0 50px 60px -20px #2563eb40;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #f8fafc;
+      padding: 0.8rem 1rem;
+      border-radius: 24px;
+      border-left: 5px solid #2563eb;
+    }
+
+    .stat-icon {
+      background: #dbeafe;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+
+    .stat-text h4 {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .stat-text p {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* ----- interactive cards ----- */
+    .features-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .features-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .features-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: all 0.25s ease;
+      text-align: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 38px -14px rgba(37, 99, 235, 0.25);
+      border-color: #dbeafe;
+    }
+
+    .card-icon {
+      background: #eef2ff;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      color: #2563eb;
+      font-size: 1.9rem;
+      transition: 0.2s;
+    }
+
+    .card:hover .card-icon {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      font-family: 'Poppins', sans-serif;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #334155;
+      transition: 0.2s;
+    }
+
+    .card:hover .card-tag {
+      background: #2563eb10;
+      color: #2563eb;
+    }
+
+    /* interactive click counter demo */
+    .interactive-panel {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem 2rem;
+      margin-bottom: 4rem;
+      box-shadow: 0 12px 28px -10px #cbd5e1;
+      border: 1px solid #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .click-info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .click-badge {
+      background: #eff6ff;
+      border-radius: 60px;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      color: #1e40af;
+      font-size: 1.1rem;
+    }
+
+    .click-badge i {
+      font-size: 1.4rem;
+      color: #2563eb;
+    }
+
+    #clickCounter {
+      font-weight: 700;
+      font-size: 1.7rem;
+      background: #2563eb;
+      color: white;
+      padding: 0.1rem 1rem;
+      border-radius: 60px;
+      min-width: 70px;
+      text-align: center;
+      display: inline-block;
+      transition: 0.1s ease;
+      font-feature-settings: "tnum";
+    }
+
+    .click-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .click-btn {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      padding: 0.8rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    .click-btn i {
+      font-size: 1.1rem;
+      color: #2563eb;
+    }
+
+    .click-btn:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: white;
+      box-shadow: 0 12px 18px -10px #2563eb90;
+    }
+
+    .click-btn:hover i {
+      color: white;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .reset-btn i {
+      color: #b91c1c;
+    }
+
+    .reset-btn:hover {
+      background: #fee2e2;
+      border-color: #b91c1c;
+      color: #b91c1c;
+    }
+
+    .reset-btn:hover i {
+      color: #b91c1c;
+    }
+
+    /* ----- footer ----- */
+    .footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2.5rem 1rem 1.8rem;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .footer i {
+      color: #2563eb;
+      margin: 0 0.2rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 800px) {
+      .wrapper {
+        padding: 1rem 1.2rem;
+      }
+      .navbar {
+        padding: 0.8rem 1.2rem;
+        border-radius: 60px;
+      }
+      .nav-links {
+        display: none; /* hide on small, demo only */
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-graphic {
+        max-width: 100%;
+      }
+      .interactive-panel {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .btn-primary, .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+      .click-buttons {
+        flex-direction: column;
+      }
+      .click-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-bolt"></i> nex<span style="font-weight: 400; background: none; -webkit-background-clip: unset; background-clip: unset; color: #1e293b;">demo</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Docs</a>
+      </div>
+      <button class="nav-cta"><i class="fas fa-user-plus" style="margin-right: 6px;"></i> Sign up</button>
+    </nav>
+
+    <!-- hero section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-star" style="margin-right: 6px;"></i> interactive demo</span>
+        <h1>
+          Build <span class="hero-highlight">smarter</span> with <br> real‑time insights
+        </h1>
+        <p>This demo page showcases a clean, modern UI with interactive elements. Click around — the counters respond instantly.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="exploreBtn"><i class="fas fa-rocket"></i> Explore demo</button>
+          <button class="btn-outline" id="scrollBtn"><i class="fas fa-arrow-down"></i> See features</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-graphic">
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-text">
+              <h4>+27% engagement</h4>
+              <p>last 30 days</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+            <div class="stat-text">
+              <h4>2.4s average load</h4>
+              <p>faster than 90%</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-text">
+              <h4>4.8k active</h4>
+              <p>growing community</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- feature cards -->
+    <div class="features-header">
+      <h2>⚡ everything you need</h2>
+      <p>hover or tap — each card reacts</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>modular design</h3>
+        <p>Composable components that scale with your project.</p>
+        <span class="card-tag">learn more →</span>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+        <h3>instant feedback</h3>
+        <p>Real‑time updates and smooth micro‑interactions.</p>
+        <span class="card-tag">try it out</span>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>responsive first</h3>
+        <p>Looks great on any screen, from phone to desktop.</p>
+        <span class="card-tag">fully adaptive</span>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>themeable</h3>
+        <p>Easy to customize with CSS variables and tokens.</p>
+        <span class="card-tag">design tokens</span>
+      </div>
+    </div>
+
+    <!-- interactive click counter (demo) -->
+    <div class="interactive-panel">
+      <div class="click-info">
+        <div class="click-badge">
+          <i class="fas fa-mouse-pointer"></i>
+          <span>clicks:</span>
+          <span id="clickCounter">0</span>
+        </div>
+        <span style="color: #64748b; font-size: 0.95rem;">( interactive demo )</span>
+      </div>
+      <div class="click-buttons">
+        <button class="click-btn" id="incrementBtn">
+          <i class="fas fa-plus-circle"></i> add click
+        </button>
+        <button class="click-btn reset-btn" id="resetBtn">
+          <i class="fas fa-undo-alt"></i> reset
+        </button>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <p>made with <i class="fas fa-heart"></i> for the web · demo page · © 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // ----- interactive click counter -----
+      const counterEl = document.getElementById('clickCounter');
+      const incrementBtn = document.getElementById('incrementBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      
+      let count = 0;
+      
+      function updateCounter(value) {
+        count = value;
+        counterEl.textContent = count;
+        // tiny visual feedback: pulse effect
+        counterEl.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+          counterEl.style.transform = 'scale(1)';
+        }, 100);
+      }
+      
+      incrementBtn.addEventListener('click', () => {
+        updateCounter(count + 1);
+      });
+      
+      resetBtn.addEventListener('click', () => {
+        updateCounter(0);
+      });
+      
+      // ----- bonus: hero buttons just for show (smooth scroll / alert) -----
+      document.getElementById('exploreBtn').addEventListener('click', () => {
+        // gentle scroll to the interactive panel
+        document.querySelector('.interactive-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      
+      document.getElementById('scrollBtn').addEventListener('click', () => {
+        document.querySelector('.card-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      
+      // ----- also make cards "interactive" via console (not needed, but fun) -----
+      // we also add a small ripple-ish effect on cards via click (visual only)
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          // subtle scale effect (pure feedback)
+          card.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            card.style.transform = '';
+          }, 150);
+          // also if someone clicks card, optionally show a tiny message? no, keep clean.
+        });
+      });
+
+      // optional: sync counter if reset via some external means – not needed.
+      // ensure counter text is plain number
+      console.log('✨ demo page ready — click the "+ add click" button!');
+    })();
+  </script>
+</body>
+</html>
